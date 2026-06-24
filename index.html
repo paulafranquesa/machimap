@@ -1,0 +1,260 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.app { display: flex; flex-direction: column; height: 680px; background: var(--color-background-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; border: 0.5px solid var(--color-border-tertiary); }
+.topbar { background: var(--color-background-primary); border-bottom: 0.5px solid var(--color-border-tertiary); padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.logo { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+.logo span { color: #1D9E75; }
+.search-box { flex: 1; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 7px 12px; font-size: 13px; color: var(--color-text-secondary); display: flex; align-items: center; gap: 8px; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; background: #9FE1CB; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: #085041; flex-shrink: 0; }
+.main { display: flex; flex: 1; overflow: hidden; }
+.map-area { flex: 1; position: relative; background: #e8f0e4; overflow: hidden; }
+.map-bg { width: 100%; height: 100%; position: absolute; }
+.pin { position: absolute; display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: transform 0.15s; }
+.pin:hover { transform: scale(1.15); }
+.pin-dot { width: 32px; height: 32px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center; border: 2px solid white; }
+.pin-dot i { transform: rotate(45deg); font-size: 14px; color: white; }
+.pin-tail { width: 2px; height: 6px; background: rgba(0,0,0,0.2); }
+.pin.active .pin-dot { box-shadow: 0 0 0 4px rgba(255,255,255,0.5); }
+.pin-red .pin-dot { background: #D85A30; }
+.pin-amber .pin-dot { background: #BA7517; }
+.pin-blue .pin-dot { background: #378ADD; }
+.pin-green .pin-dot { background: #1D9E75; }
+.votes-badge { background: white; border: 0.5px solid var(--color-border-tertiary); border-radius: 20px; font-size: 10px; font-weight: 500; color: var(--color-text-secondary); padding: 1px 6px; margin-top: 2px; white-space: nowrap; }
+.fab { position: absolute; bottom: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%; background: #1D9E75; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.fab i { font-size: 22px; color: white; }
+.sidebar { width: 260px; background: var(--color-background-primary); border-left: 0.5px solid var(--color-border-tertiary); display: flex; flex-direction: column; overflow: hidden; }
+.sidebar-header { padding: 14px 16px 10px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.sidebar-header h2 { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 10px; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-chip { font-size: 11px; padding: 4px 10px; border-radius: 20px; border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-secondary); color: var(--color-text-secondary); cursor: pointer; }
+.filter-chip.active { background: #E1F5EE; border-color: #5DCAA5; color: #085041; }
+.report-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.report-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px; cursor: pointer; transition: border-color 0.15s; }
+.report-card:hover { border-color: var(--color-border-secondary); }
+.report-card.selected { border-color: #1D9E75; border-width: 1.5px; }
+.card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.cat-badge { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-weight: 500; }
+.cat-gomi { background: #FAECE7; color: #993C1D; }
+.cat-michi { background: #FAEEDA; color: #854F0B; }
+.cat-akari { background: #E6F1FB; color: #185FA5; }
+.cat-kaiketsu { background: #EAF3DE; color: #3B6D11; }
+.card-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+.card-meta { font-size: 11px; color: var(--color-text-secondary); display: flex; align-items: center; gap: 10px; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.dot-red { background: #D85A30; }
+.dot-amber { background: #BA7517; }
+.dot-green { background: #1D9E75; }
+.detail-panel { background: var(--color-background-primary); border-top: 0.5px solid var(--color-border-tertiary); padding: 14px 16px; }
+.detail-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+.detail-img { width: 100%; height: 80px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); margin-bottom: 10px; display: flex; align-items: center; justify-content: center; border: 0.5px solid var(--color-border-tertiary); }
+.detail-img i { font-size: 28px; color: var(--color-text-secondary); }
+.vote-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.vote-btn { flex: 1; padding: 7px; font-size: 12px; border-radius: var(--border-radius-md); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-secondary); color: var(--color-text-secondary); }
+.vote-btn.voted { background: #E1F5EE; border-color: #5DCAA5; color: #085041; }
+.progress-bar { height: 4px; background: var(--color-background-secondary); border-radius: 4px; margin-top: 8px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 4px; background: #1D9E75; }
+.status-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--color-text-secondary); margin-top: 4px; }
+</style>
+
+<h2 class="sr-only">マチマップ — 地域課題マップのインタラクティブなプロトタイプ</h2>
+
+<div class="app">
+  <div class="topbar">
+    <div class="logo">machi<span>map</span></div>
+    <div class="search-box">
+      <i class="ti ti-search" aria-hidden="true" style="font-size:14px;"></i>
+      <span>近くのエリアを検索...</span>
+    </div>
+    <div class="avatar">田中</div>
+  </div>
+
+  <div class="main">
+    <div class="map-area">
+      <svg class="map-bg" viewBox="0 0 440 560" xmlns="http://www.w3.org/2000/svg">
+        <rect width="440" height="560" fill="#e8f0e4"/>
+        <rect x="20" y="30" width="180" height="80" rx="4" fill="#d4e8cf"/>
+        <rect x="240" y="30" width="180" height="50" rx="4" fill="#d4e8cf"/>
+        <rect x="20" y="160" width="100" height="120" rx="4" fill="#d4e8cf"/>
+        <rect x="160" y="140" width="120" height="90" rx="4" fill="#d4e8cf"/>
+        <rect x="320" y="120" width="100" height="140" rx="4" fill="#d4e8cf"/>
+        <rect x="20" y="340" width="140" height="100" rx="4" fill="#d4e8cf"/>
+        <rect x="200" y="320" width="220" height="120" rx="4" fill="#d4e8cf"/>
+        <rect x="40" y="480" width="360" height="60" rx="4" fill="#d4e8cf"/>
+        <rect x="130" y="20" width="24" height="560" fill="#f5f0e8"/>
+        <rect x="230" y="20" width="18" height="200" fill="#f5f0e8"/>
+        <rect x="300" y="100" width="20" height="460" fill="#f5f0e8"/>
+        <rect x="0" y="130" width="440" height="18" fill="#f5f0e8"/>
+        <rect x="0" y="290" width="440" height="16" fill="#f5f0e8"/>
+        <rect x="0" y="460" width="440" height="16" fill="#f5f0e8"/>
+        <rect x="60" y="60" width="60" height="36" rx="3" fill="#c8dcbf" opacity="0.8"/>
+        <rect x="250" y="40" width="80" height="30" rx="3" fill="#c8dcbf" opacity="0.8"/>
+        <rect x="330" y="130" width="70" height="50" rx="3" fill="#c8dcbf" opacity="0.8"/>
+        <rect x="40" y="350" width="100" height="70" rx="3" fill="#c8dcbf" opacity="0.8"/>
+        <rect x="210" y="330" width="90" height="80" rx="3" fill="#c8dcbf" opacity="0.8"/>
+        <text x="82" y="82" text-anchor="middle" font-size="8" fill="#8aab7f" font-family="sans-serif">公園</text>
+        <text x="290" y="58" text-anchor="middle" font-size="8" fill="#8aab7f" font-family="sans-serif">小学校</text>
+        <text x="362" y="160" text-anchor="middle" font-size="8" fill="#8aab7f" font-family="sans-serif">商店街</text>
+        <text x="256" y="373" text-anchor="middle" font-size="8" fill="#8aab7f" font-family="sans-serif">スーパー</text>
+      </svg>
+
+      <div class="pin pin-red active" style="left:155px;top:145px;" onclick="selectReport(0)">
+        <div class="pin-dot"><i class="ti ti-trash" aria-hidden="true"></i></div>
+        <div class="pin-tail"></div>
+        <div class="votes-badge">▲ 24</div>
+      </div>
+      <div class="pin pin-amber" style="left:82px;top:275px;" onclick="selectReport(1)">
+        <div class="pin-dot"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
+        <div class="pin-tail"></div>
+        <div class="votes-badge">▲ 11</div>
+      </div>
+      <div class="pin pin-blue" style="left:310px;top:200px;" onclick="selectReport(2)">
+        <div class="pin-dot"><i class="ti ti-bulb" aria-hidden="true"></i></div>
+        <div class="pin-tail"></div>
+        <div class="votes-badge">▲ 7</div>
+      </div>
+      <div class="pin pin-green" style="left:220px;top:340px;" onclick="selectReport(3)">
+        <div class="pin-dot"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <div class="pin-tail"></div>
+        <div class="votes-badge">▲ 19</div>
+      </div>
+      <div class="pin pin-amber" style="left:48px;top:390px;" onclick="selectReport(4)">
+        <div class="pin-dot"><i class="ti ti-alert-triangle" aria-hidden="true"></i></div>
+        <div class="pin-tail"></div>
+        <div class="votes-badge">▲ 5</div>
+      </div>
+
+      <button class="fab" onclick="sendPrompt('新しいレポートを投稿するフォームはどんな画面になる？')" aria-label="新規レポート">
+        <i class="ti ti-plus" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h2>近くのレポート</h2>
+        <div class="filters">
+          <span class="filter-chip active" onclick="filterAll(this)">すべて</span>
+          <span class="filter-chip" onclick="filterCat(this,'gomi')">ゴミ</span>
+          <span class="filter-chip" onclick="filterCat(this,'michi')">道路</span>
+          <span class="filter-chip" onclick="filterCat(this,'akari')">照明</span>
+        </div>
+      </div>
+
+      <div class="report-list" id="report-list">
+        <div class="report-card selected" data-cat="gomi" onclick="selectReport(0)">
+          <div class="card-top">
+            <span class="cat-badge cat-gomi">不法投棄</span>
+            <span class="status-dot dot-red"></span>
+          </div>
+          <div class="card-title">角に大量のゴミが放置されている</div>
+          <div class="card-meta"><span>150m</span><span>▲ 24票</span><span>2時間前</span></div>
+        </div>
+        <div class="report-card" data-cat="michi" onclick="selectReport(1)">
+          <div class="card-top">
+            <span class="cat-badge cat-michi">道路損傷</span>
+            <span class="status-dot dot-amber"></span>
+          </div>
+          <div class="card-title">横断歩道に危険な穴がある</div>
+          <div class="card-meta"><span>280m</span><span>▲ 11票</span><span>1日前</span></div>
+        </div>
+        <div class="report-card" data-cat="akari" onclick="selectReport(2)">
+          <div class="card-top">
+            <span class="cat-badge cat-akari">照明</span>
+            <span class="status-dot dot-amber"></span>
+          </div>
+          <div class="card-title">街灯が切れていて夜道が暗い</div>
+          <div class="card-meta"><span>390m</span><span>▲ 7票</span><span>3日前</span></div>
+        </div>
+        <div class="report-card" data-cat="kaiketsu" onclick="selectReport(3)">
+          <div class="card-top">
+            <span class="cat-badge cat-kaiketsu">解決済み ✓</span>
+            <span class="status-dot dot-green"></span>
+          </div>
+          <div class="card-title">信号機が修理されました</div>
+          <div class="card-meta"><span>420m</span><span>▲ 19票</span><span>5日前</span></div>
+        </div>
+        <div class="report-card" data-cat="michi" onclick="selectReport(4)">
+          <div class="card-top">
+            <span class="cat-badge cat-michi">道路損傷</span>
+            <span class="status-dot dot-red"></span>
+          </div>
+          <div class="card-title">歩道のひび割れで転倒の危険あり</div>
+          <div class="card-meta"><span>510m</span><span>▲ 5票</span><span>6時間前</span></div>
+        </div>
+      </div>
+
+      <div class="detail-panel">
+        <div class="detail-title" id="detail-title">角に大量のゴミが放置されている</div>
+        <div class="detail-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+        <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:6px;" id="detail-desc">
+          投稿者: <strong>tanaka_k</strong> · 2時間前 · 150m
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:72%"></div></div>
+        <div class="status-row">
+          <span id="status-label">対応中</span>
+          <span id="votes-label">24票</span>
+        </div>
+        <div class="vote-row">
+          <button class="vote-btn voted" id="vote-btn" onclick="toggleVote()">
+            <i class="ti ti-thumb-up" aria-hidden="true"></i>
+            <span id="vote-text">自分も見た</span>
+          </button>
+          <button class="vote-btn" onclick="sendPrompt('マチマップのユーザープロフィールとランクシステムはどんな画面になる？')" style="flex:0.6;">
+            <i class="ti ti-share" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const reports = [
+  { title: "角に大量のゴミが放置されている", desc: "tanaka_k · 2時間前 · 150m", status: "対応中", votes: 24, progress: 72 },
+  { title: "横断歩道に危険な穴がある", desc: "sato_m · 1日前 · 280m", status: "未対応", votes: 11, progress: 20 },
+  { title: "街灯が切れていて夜道が暗い", desc: "kim_j · 3日前 · 390m", status: "未対応", votes: 7, progress: 15 },
+  { title: "信号機が修理されました", desc: "municipal_bot · 5日前 · 420m", status: "解決済み ✓", votes: 19, progress: 100 },
+  { title: "歩道のひび割れで転倒の危険あり", desc: "yamada_r · 6時間前 · 510m", status: "新規", votes: 5, progress: 8 }
+];
+let selected = 0;
+let votedState = [true, false, false, false, false];
+
+function selectReport(idx) {
+  selected = idx;
+  const r = reports[idx];
+  document.getElementById('detail-title').textContent = r.title;
+  document.getElementById('detail-desc').innerHTML = '投稿者: <strong>' + ['tanaka_k','sato_m','kim_j','municipal_bot','yamada_r'][idx] + '</strong> · ' + r.desc.split(' · ').slice(1).join(' · ');
+  document.getElementById('status-label').textContent = r.status;
+  document.getElementById('progress-fill').style.width = r.progress + '%';
+  document.getElementById('votes-label').textContent = r.votes + '票';
+  const vBtn = document.getElementById('vote-btn');
+  vBtn.classList.toggle('voted', votedState[idx]);
+  document.querySelectorAll('.report-card').forEach((c,i) => c.classList.toggle('selected', i===idx));
+  document.querySelectorAll('.pin').forEach((p,i) => p.classList.toggle('active', i===idx));
+}
+
+function toggleVote() {
+  votedState[selected] = !votedState[selected];
+  reports[selected].votes += votedState[selected] ? 1 : -1;
+  document.getElementById('vote-btn').classList.toggle('voted', votedState[selected]);
+  document.getElementById('votes-label').textContent = reports[selected].votes + '票';
+  const spans = document.querySelectorAll('.report-card')[selected].querySelectorAll('.card-meta span');
+  if (spans[1]) spans[1].textContent = '▲ ' + reports[selected].votes + '票';
+  const badges = document.querySelectorAll('.pin .votes-badge');
+  if (badges[selected]) badges[selected].textContent = '▲ ' + reports[selected].votes;
+}
+
+function filterAll(el) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.report-card').forEach(c => c.style.display = '');
+}
+
+function filterCat(el, cat) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.report-card').forEach(c => {
+    c.style.display = c.dataset.cat === cat ? '' : 'none';
+  });
+}
+</script>
