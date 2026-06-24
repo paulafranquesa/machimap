@@ -1,0 +1,162 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.app { display: flex; flex-direction: column; height: 680px; background: var(--color-background-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; border: 0.5px solid var(--color-border-tertiary); font-family: var(--font-sans); }
+.topbar { background: var(--color-background-primary); border-bottom: 0.5px solid var(--color-border-tertiary); padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.topbar-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); flex: 1; }
+.logo { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+.logo span { color: #1D9E75; }
+
+.body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+
+.hero { background: var(--color-background-primary); padding: 36px 24px 28px; text-align: center; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.check-circle { width: 72px; height: 72px; border-radius: 50%; background: #E1F5EE; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; border: 2px solid #5DCAA5; }
+.check-circle i { font-size: 34px; color: #1D9E75; }
+.hero-title { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+.hero-sub { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+
+.xp-banner { margin: 12px 14px 0; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px; }
+.xp-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.xp-icon { width: 40px; height: 40px; border-radius: 50%; background: #E1F5EE; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.xp-icon i { font-size: 20px; color: #1D9E75; }
+.xp-info { flex: 1; }
+.xp-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+.xp-earned { font-size: 20px; font-weight: 500; color: #1D9E75; }
+.xp-earned span { font-size: 13px; color: var(--color-text-secondary); font-weight: 400; }
+
+.xp-bar-wrap { }
+.xp-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px; }
+.xp-bar { height: 8px; background: var(--color-background-secondary); border-radius: 8px; overflow: hidden; }
+.xp-fill-before { height: 100%; border-radius: 8px; background: #5DCAA5; width: 68%; }
+.xp-fill-after { height: 100%; border-radius: 8px; background: #1D9E75; width: 0%; transition: width 1.2s ease; }
+.xp-next { font-size: 11px; color: var(--color-text-secondary); margin-top: 4px; text-align: right; }
+.xp-next span { color: #1D9E75; font-weight: 500; }
+
+.breakdown { margin: 8px 14px 0; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; }
+.breakdown-title { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); padding: 10px 14px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.breakdown-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.breakdown-row:last-child { border-bottom: none; }
+.breakdown-label { font-size: 12px; color: var(--color-text-secondary); display: flex; align-items: center; gap: 6px; }
+.breakdown-label i { font-size: 14px; color: #1D9E75; }
+.breakdown-pts { font-size: 12px; font-weight: 500; color: #1D9E75; }
+
+.badge-unlock { margin: 8px 14px 0; background: #FAEEDA; border: 0.5px solid #EF9F27; border-radius: var(--border-radius-lg); padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+.badge-icon-wrap { width: 44px; height: 44px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; border: 1.5px solid #EF9F27; flex-shrink: 0; }
+.badge-icon-wrap i { font-size: 22px; color: #BA7517; }
+.badge-text { flex: 1; }
+.badge-new { font-size: 10px; color: #854F0B; font-weight: 500; margin-bottom: 2px; }
+.badge-name { font-size: 13px; font-weight: 500; color: #633806; margin-bottom: 1px; }
+.badge-desc { font-size: 11px; color: #854F0B; }
+
+.report-preview { margin: 8px 14px 0; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 12px 14px; display: flex; gap: 12px; align-items: center; }
+.preview-img { width: 52px; height: 52px; border-radius: var(--border-radius-md); background: #d4e8cf; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.preview-img i { font-size: 22px; color: #8aab7f; }
+.preview-info { flex: 1; }
+.preview-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 3px; }
+.preview-meta { font-size: 11px; color: var(--color-text-secondary); display: flex; gap: 8px; }
+.status-pill { font-size: 10px; padding: 2px 8px; border-radius: 20px; background: #FAEEDA; color: #854F0B; font-weight: 500; }
+
+.actions { margin: 12px 14px 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; padding-bottom: 20px; }
+.action-btn { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 12px; text-align: center; cursor: pointer; transition: border-color 0.15s; }
+.action-btn:hover { border-color: var(--color-border-secondary); }
+.action-btn i { font-size: 22px; color: #1D9E75; display: block; margin-bottom: 6px; }
+.action-btn span { font-size: 12px; color: var(--color-text-primary); font-weight: 500; display: block; margin-bottom: 2px; }
+.action-btn small { font-size: 10px; color: var(--color-text-secondary); }
+.action-btn.primary { border-color: #1D9E75; border-width: 1.5px; }
+</style>
+
+<h2 class="sr-only">マチマップ — 投稿完了画面</h2>
+
+<div class="app">
+  <div class="topbar">
+    <div class="topbar-title">投稿完了</div>
+    <div class="logo">machi<span>map</span></div>
+  </div>
+
+  <div class="body">
+
+    <div class="hero">
+      <div class="check-circle">
+        <i class="ti ti-check" aria-hidden="true"></i>
+      </div>
+      <div class="hero-title">レポートを送信しました！</div>
+      <div class="hero-sub">ご協力ありがとうございます。<br>あなたの投稿が街をより良くする一歩になります。</div>
+    </div>
+
+    <div class="xp-banner">
+      <div class="xp-row">
+        <div class="xp-icon"><i class="ti ti-star" aria-hidden="true"></i></div>
+        <div class="xp-info">
+          <div class="xp-title">XP獲得！</div>
+          <div class="xp-earned">+15 XP <span>（今回の投稿）</span></div>
+        </div>
+      </div>
+      <div class="xp-bar-wrap">
+        <div class="xp-label">
+          <span>680 XP → 695 XP</span>
+          <span>次のランクまで 305 XP</span>
+        </div>
+        <div class="xp-bar">
+          <div style="position:relative; height:100%;">
+            <div class="xp-fill-before" style="position:absolute; top:0; left:0;"></div>
+            <div class="xp-fill-after" id="xp-after" style="position:absolute; top:0; left:0;"></div>
+          </div>
+        </div>
+        <div class="xp-next">次のランク: <span>地域のヒーロー</span>（1000 XP）</div>
+      </div>
+    </div>
+
+    <div class="breakdown">
+      <div class="breakdown-title">XP内訳</div>
+      <div class="breakdown-row">
+        <div class="breakdown-label"><i class="ti ti-map-pin" aria-hidden="true"></i> レポート投稿</div>
+        <div class="breakdown-pts">+10 XP</div>
+      </div>
+      <div class="breakdown-row">
+        <div class="breakdown-label"><i class="ti ti-camera" aria-hidden="true"></i> 写真を添付</div>
+        <div class="breakdown-pts">+5 XP</div>
+      </div>
+    </div>
+
+    <div class="badge-unlock">
+      <div class="badge-icon-wrap"><i class="ti ti-flag" aria-hidden="true"></i></div>
+      <div class="badge-text">
+        <div class="badge-new">バッジ獲得！</div>
+        <div class="badge-name">初投稿</div>
+        <div class="badge-desc">はじめてのレポートを投稿しました</div>
+      </div>
+    </div>
+
+    <div class="report-preview">
+      <div class="preview-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+      <div class="preview-info">
+        <div class="preview-title">横断歩道に危険な穴がある</div>
+        <div class="preview-meta">
+          <span>世田谷区太子堂2丁目</span>
+          <span class="status-pill">受付済み</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <div class="action-btn primary" onclick="sendPrompt('マチマップのプロトタイプについて、他に見たい画面はある？')">
+        <i class="ti ti-map" aria-hidden="true"></i>
+        <span>マップに戻る</span>
+        <small>投稿を確認する</small>
+      </div>
+      <div class="action-btn" onclick="sendPrompt('マチマップのリーダーボード画面はどんなデザインになる？')">
+        <i class="ti ti-plus" aria-hidden="true"></i>
+        <span>続けて投稿する</span>
+        <small>近くの問題を報告</small>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+setTimeout(() => {
+  const el = document.getElementById('xp-after');
+  if (el) el.style.width = '69.5%';
+}, 400);
+</script>

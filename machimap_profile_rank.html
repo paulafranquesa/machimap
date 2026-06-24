@@ -1,0 +1,247 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.app { display: flex; flex-direction: column; height: 680px; background: var(--color-background-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; border: 0.5px solid var(--color-border-tertiary); font-family: var(--font-sans); }
+.topbar { background: var(--color-background-primary); border-bottom: 0.5px solid var(--color-border-tertiary); padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+.back-btn { font-size: 18px; color: var(--color-text-secondary); cursor: pointer; }
+.topbar-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); flex: 1; }
+.logo { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+.logo span { color: #1D9E75; }
+
+.scroll { flex: 1; overflow-y: auto; }
+
+.profile-hero { background: var(--color-background-primary); padding: 24px 20px 20px; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; align-items: center; gap: 16px; }
+.avatar-wrap { position: relative; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; background: #9FE1CB; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 500; color: #085041; flex-shrink: 0; }
+.rank-badge-avatar { position: absolute; bottom: -4px; right: -4px; width: 22px; height: 22px; border-radius: 50%; background: #BA7517; border: 2px solid var(--color-background-primary); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+.profile-info { flex: 1; }
+.profile-name { font-size: 17px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+.profile-handle { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 8px; }
+.profile-location { font-size: 12px; color: var(--color-text-secondary); display: flex; align-items: center; gap: 4px; }
+
+.stats-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; background: var(--color-background-primary); border-bottom: 0.5px solid var(--color-border-tertiary); }
+.stat-item { padding: 14px 8px; text-align: center; border-right: 0.5px solid var(--color-border-tertiary); }
+.stat-item:last-child { border-right: none; }
+.stat-num { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+.stat-label { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+
+.section { margin: 12px 12px 0; }
+.section-title { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 8px; padding: 0 2px; }
+
+.rank-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px; margin-bottom: 12px; }
+.rank-current { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.rank-icon { width: 48px; height: 48px; border-radius: 50%; background: #FAEEDA; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.rank-info { flex: 1; }
+.rank-name { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+.rank-sub { font-size: 12px; color: var(--color-text-secondary); }
+.rank-pts { font-size: 13px; font-weight: 500; color: #BA7517; }
+
+.xp-bar-wrap { margin-bottom: 6px; }
+.xp-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px; }
+.xp-bar { height: 8px; background: var(--color-background-secondary); border-radius: 8px; overflow: hidden; }
+.xp-fill { height: 100%; border-radius: 8px; background: #1D9E75; width: 68%; transition: width 0.6s ease; }
+.next-rank { font-size: 11px; color: var(--color-text-secondary); text-align: right; margin-top: 4px; }
+.next-rank span { color: #1D9E75; font-weight: 500; }
+
+.rank-ladder { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; margin-top: 14px; padding-top: 14px; border-top: 0.5px solid var(--color-border-tertiary); }
+.ladder-step { text-align: center; }
+.ladder-circle { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; margin: 0 auto 4px; border: 2px solid transparent; }
+.ladder-circle.done { background: #E1F5EE; border-color: #5DCAA5; }
+.ladder-circle.current { background: #FAEEDA; border-color: #BA7517; }
+.ladder-circle.locked { background: var(--color-background-secondary); border-color: var(--color-border-tertiary); opacity: 0.5; }
+.ladder-name { font-size: 9px; color: var(--color-text-secondary); line-height: 1.3; }
+.ladder-name.current-label { color: #BA7517; font-weight: 500; }
+
+.badges-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin-bottom: 12px; }
+.badge-item { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 12px 8px; text-align: center; }
+.badge-icon { font-size: 22px; margin-bottom: 6px; color: #1D9E75; }
+.badge-icon.locked { color: var(--color-text-secondary); opacity: 0.4; }
+.badge-name { font-size: 10px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; line-height: 1.3; }
+.badge-name.locked { color: var(--color-text-secondary); }
+.badge-desc { font-size: 9px; color: var(--color-text-secondary); line-height: 1.3; }
+
+.activity-list { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; margin-bottom: 20px; }
+.activity-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.activity-item:last-child { border-bottom: none; }
+.act-icon { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.act-icon.green { background: #E1F5EE; color: #0F6E56; }
+.act-icon.amber { background: #FAEEDA; color: #854F0B; }
+.act-icon.blue { background: #E6F1FB; color: #185FA5; }
+.act-text { flex: 1; font-size: 12px; color: var(--color-text-primary); line-height: 1.4; }
+.act-pts { font-size: 11px; font-weight: 500; color: #1D9E75; white-space: nowrap; }
+.act-time { font-size: 10px; color: var(--color-text-secondary); }
+</style>
+
+<h2 class="sr-only">マチマップ — ユーザープロフィールとランクシステム画面</h2>
+
+<div class="app">
+  <div class="topbar">
+    <div class="back-btn"><i class="ti ti-arrow-left" aria-hidden="true"></i></div>
+    <div class="topbar-title">プロフィール</div>
+    <div class="logo">machi<span>map</span></div>
+  </div>
+
+  <div class="scroll">
+
+    <div class="profile-hero">
+      <div class="avatar-wrap">
+        <div class="avatar">田中</div>
+        <div class="rank-badge-avatar">🛡️</div>
+      </div>
+      <div class="profile-info">
+        <div class="profile-name">田中 健太</div>
+        <div class="profile-handle">@tanaka_k · 参加2ヶ月</div>
+        <div class="profile-location">
+          <i class="ti ti-map-pin" aria-hidden="true" style="font-size:12px;"></i>
+          東京都 世田谷区
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">23</div>
+        <div class="stat-label">投稿数</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">148</div>
+        <div class="stat-label">獲得票数</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8</div>
+        <div class="stat-label">解決済み</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">現在のランク</div>
+      <div class="rank-card">
+        <div class="rank-current">
+          <div class="rank-icon">🛡️</div>
+          <div class="rank-info">
+            <div class="rank-name">まちの守り人</div>
+            <div class="rank-sub">地域への貢献が認められました</div>
+          </div>
+          <div class="rank-pts">680 XP</div>
+        </div>
+
+        <div class="xp-bar-wrap">
+          <div class="xp-label">
+            <span>680 XP</span>
+            <span>次のランクまで 320 XP</span>
+          </div>
+          <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+          <div class="next-rank">次のランク: <span>地域のヒーロー</span> (1000 XP)</div>
+        </div>
+
+        <div class="rank-ladder">
+          <div class="ladder-step">
+            <div class="ladder-circle done">🌱</div>
+            <div class="ladder-name">新入り住民</div>
+          </div>
+          <div class="ladder-step">
+            <div class="ladder-circle done">👀</div>
+            <div class="ladder-name">見回り隊</div>
+          </div>
+          <div class="ladder-step">
+            <div class="ladder-circle done">🗺️</div>
+            <div class="ladder-name">地図職人</div>
+          </div>
+          <div class="ladder-step">
+            <div class="ladder-circle current">🛡️</div>
+            <div class="ladder-name current-label">まちの守り人</div>
+          </div>
+          <div class="ladder-step">
+            <div class="ladder-circle locked">⭐</div>
+            <div class="ladder-name">地域のヒーロー</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">獲得バッジ</div>
+      <div class="badges-grid">
+        <div class="badge-item">
+          <div class="badge-icon"><i class="ti ti-flag" aria-hidden="true"></i></div>
+          <div class="badge-name">初投稿</div>
+          <div class="badge-desc">最初のレポートを投稿</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-icon"><i class="ti ti-flame" aria-hidden="true"></i></div>
+          <div class="badge-name">7日連続</div>
+          <div class="badge-desc">1週間毎日投稿</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-icon"><i class="ti ti-check" aria-hidden="true"></i></div>
+          <div class="badge-name">解決の立役者</div>
+          <div class="badge-desc">5件解決に貢献</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-icon"><i class="ti ti-users" aria-hidden="true"></i></div>
+          <div class="badge-name">共感を呼ぶ</div>
+          <div class="badge-desc">100票を獲得</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-icon locked"><i class="ti ti-trophy" aria-hidden="true"></i></div>
+          <div class="badge-name locked">エリアNo.1</div>
+          <div class="badge-desc">地区1位になる</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-icon locked"><i class="ti ti-star" aria-hidden="true"></i></div>
+          <div class="badge-name locked">10件解決</div>
+          <div class="badge-desc">解決件数10件達成</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-icon locked"><i class="ti ti-camera" aria-hidden="true"></i></div>
+          <div class="badge-name locked">フォトマスター</div>
+          <div class="badge-desc">写真付き投稿50件</div>
+        </div>
+        <div class="badge-item">
+          <div class="badge-icon locked"><i class="ti ti-building" aria-hidden="true"></i></div>
+          <div class="badge-name locked">行政連携</div>
+          <div class="badge-desc">行政が対応した投稿</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">最近のアクティビティ</div>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="act-icon green"><i class="ti ti-check" aria-hidden="true"></i></div>
+          <div>
+            <div class="act-text">「信号機の故障」が解決されました</div>
+            <div class="act-time">2時間前</div>
+          </div>
+          <div class="act-pts">+50 XP</div>
+        </div>
+        <div class="activity-item">
+          <div class="act-icon amber"><i class="ti ti-thumb-up" aria-hidden="true"></i></div>
+          <div>
+            <div class="act-text">あなたの投稿に12人が「自分も見た」</div>
+            <div class="act-time">昨日</div>
+          </div>
+          <div class="act-pts">+24 XP</div>
+        </div>
+        <div class="activity-item">
+          <div class="act-icon green"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+          <div>
+            <div class="act-text">「公園のゴミ放置」を投稿しました</div>
+            <div class="act-time">2日前</div>
+          </div>
+          <div class="act-pts">+10 XP</div>
+        </div>
+        <div class="activity-item">
+          <div class="act-icon blue"><i class="ti ti-award" aria-hidden="true"></i></div>
+          <div>
+            <div class="act-text">バッジ「共感を呼ぶ」を獲得しました</div>
+            <div class="act-time">3日前</div>
+          </div>
+          <div class="act-pts">+30 XP</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
